@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#00ff87"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="HB Follow-Up"/>
+<title>HOOD BOSS // FOLLOW-UP OS</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<style>
+:root{
+  --g:#00ff87;--c:#60efff;--p:#ff0080;--y:#ffcc00;--bg:#05050a;--card:#0c0c14;--line:#1b1b2a;
+  --txt:#e8fff4;--dim:#7d8a86;--ok:#00ff87;--warn:#ffcc00;--bad:#ff0080;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Inter,sans-serif}
+body{overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:14px 14px 96px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1px solid #163;border-radius:16px;background:linear-gradient(180deg,#0d1210, #09090f);box-shadow:0 0 24px #00ff8722}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;border:1px solid var(--g);box-shadow:0 0 16px #00ff8755}
+.brand h1{font-size:15px;letter-spacing:.18em;color:var(--g);text-shadow:0 0 12px #00ff87aa}
+.brand small{display:block;color:var(--c);letter-spacing:.12em;font-size:10px}
+.live{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.nav button,.btn{
+  background:#10141a;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;letter-spacing:.08em;cursor:pointer
+}
+.nav button.on{border-color:var(--g);color:var(--g);box-shadow:0 0 14px #00ff8733}
+.btn.g{border-color:var(--g);color:var(--g)}
+.btn.c{border-color:var(--c);color:var(--c)}
+.btn.p{border-color:var(--p);color:var(--p)}
+.btn.y{border-color:var(--y);color:var(--y)}
+.btn:hover{filter:brightness(1.15)}
+.grid{display:grid;gap:12px;margin-top:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g4,.g3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#0e1018,#0a0a12);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px #ffffff05}
+.card h3{font-size:12px;letter-spacing:.16em;color:var(--c);margin-bottom:8px}
+.kpi{font-size:28px;color:var(--g);text-shadow:0 0 16px #00ff8766;font-variant-numeric:tabular-nums}
+.kpi.y{color:var(--y)}.kpi.p{color:var(--p)}
+.muted{color:var(--dim);font-size:12px;line-height:1.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{
+  width:100%;background:#08080e;color:var(--txt);border:1px solid #222;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px
+}
+textarea{min-height:78px;resize:vertical}
+label{display:block;font-size:11px;letter-spacing:.1em;color:var(--dim);margin:8px 0 4px}
+.chip{font-size:10px;letter-spacing:.1em;padding:4px 8px;border-radius:999px;border:1px solid #333}
+.chip.ok{border-color:var(--g);color:var(--g)}
+.chip.y{border-color:var(--y);color:var(--y)}
+.chip.p{border-color:var(--p);color:var(--p)}
+.chip.c{border-color:var(--c);color:var(--c)}
+.list{display:flex;flex-direction:column;gap:8px}
+.tech{
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  padding:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#0b0d14
+}
+.tech:hover,.tech.sel{border-color:var(--g);box-shadow:0 0 16px #00ff8722}
+.tech b{display:block}
+.bar{height:6px;background:#16161f;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--y),var(--g));width:0}
+.gates{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.gate{flex:1;min-width:70px;text-align:center;padding:8px 4px;border-radius:10px;border:1px dashed #2a2a3a;font-size:11px;cursor:pointer}
+.gate.on{border-style:solid;border-color:var(--c);color:var(--c)}
+.gate.done{border-color:var(--g);color:var(--g)}
+.gate.due{border-color:var(--y);color:var(--y);animation:pulse 1.8s infinite}
+.gate.over{border-color:var(--p);color:var(--p)}
+.scoregrid{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.scoregrid input[type=range]{accent-color:var(--g)}
+.verdict{padding:12px;border-radius:12px;border:1px solid var(--g);margin-top:10px}
+.verdict.ADVANCE{border-color:var(--g)}
+.verdict.COACH{border-color:var(--y);color:var(--y)}
+.verdict.EXTEND{border-color:var(--c)}
+.verdict.ESCALATE{border-color:var(--p);color:var(--p)}
+canvas.radar,canvas.spark{width:100%;height:auto;background:#07070c;border-radius:12px;border:1px solid #1a1a24}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table th,.table td{border-bottom:1px solid #1a1a24;padding:7px 4px;text-align:left}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#06140e;border:1px solid var(--g);color:var(--g);padding:8px 14px;border-radius:999px;z-index:9;display:none}
+.hidden{display:none!important}
+pre.pkt{white-space:pre-wrap;font-size:12px;line-height:1.45;color:#d7ffe8;background:#07070c;border:1px solid #1a1a24;border-radius:12px;padding:12px;max-height:60vh;overflow:auto}
+.footer{margin-top:18px;font-size:11px;color:var(--dim);letter-spacing:.12em;text-align:center}
+@media print{
+  #bg,.nav,.top .live,button,.toast{display:none!important}
+  body{background:#fff;color:#111}
+  .app{padding:0;max-width:none}
+  .card{border:1px solid #999;box-shadow:none;background:#fff;color:#111;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="icons/icon.svg" alt="HB"/>
+      <div>
+        <h1>HOOD BOSS // FOLLOW-UP OS</h1>
+        <small>W1 · W2 · W4 · MONTHLY · TRAJECTORY ENGINE</small>
+      </div>
+    </div>
+    <div class="live"><span class="dot"></span><span id="clock">LIVE</span><span>NEXUS // ANTMANTHEPRO</span></div>
+  </header>
+
+  <nav class="nav" id="nav"></nav>
+  <div id="view"></div>
+  <div class="footer">HOOD BOSS DOES NOT GUESS. HOOD BOSS MEASURES. · LOCAL VAULT · OFFLINE READY</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="hb.followup.os.v1";
+const DIMS=[
+  ["safety","Safety discipline"],
+  ["photos","Photo documentation"],
+  ["clean","Cleaning thoroughness"],
+  ["deficiency","Deficiency spotting"],
+  ["notes","Notes / comms"],
+  ["pace","Pace vs quality"],
+  ["presence","Customer presence"],
+  ["ownership","Coachability / ownership"]
+];
+const GATES={
+  w1:{id:"w1",label:"WEEK 1",days:7,bar:62,weights:{safety:.25,photos:.2,clean:.08,deficiency:.05,notes:.1,pace:.07,presence:.05,ownership:.2},
+      focus:"Survive the kitchen. PPE, containment, chemical respect, before/after photos, listen when coached.",
+      checks:[
+        "Shows up on time, in uniform, ready to work",
+        "Can name PPE required for chemical + roof/ladder work",
+        "Containment / plastic / floor protection attempted without being told twice",
+        "Takes before photos before touching the hood",
+        "Does not rush past fan / filters because they look 'fine'",
+        "Accepts correction without attitude"
+      ]},
+  w2:{id:"w2",label:"WEEK 2",days:14,bar:70,weights:{safety:.2,photos:.18,clean:.14,deficiency:.1,notes:.12,pace:.08,presence:.06,ownership:.12},
+      focus:"Own a station. Photo set complete. Notes that a manager can defend. Pace that is not a callback machine.",
+      checks:[
+        "Can run filters + hood interior with acceptable finish",
+        "Photo set includes filters, plenum, access, fan when accessible",
+        "Notes mention what was cleaned AND what was found",
+        "Does not leave customer-visible grease",
+        "Asks before guessing on access panels / hinges",
+        "Cleanup proof exists"
+      ]},
+  w4:{id:"w4",label:"WEEK 4",days:28,bar:78,weights:{safety:.18,photos:.16,clean:.16,deficiency:.16,notes:.1,pace:.08,presence:.08,ownership:.08},
+      focus:"Near-independent on standard systems. Fan photos exist. Deficiencies get documented instead of ignored.",
+      checks:[
+        "Fan blades / hinge / base photographed when work reached the fan",
+        "Missed-access or broken hardware is written up, not walked past",
+        "Before AND after exist for major components",
+        "Job duration matches scope — not 19-minute 'miracle cleans'",
+        "Store manager would accept the after photos",
+        "Can explain NFPA 96 access / grease-fire why it matters"
+      ]},
+  monthly:{id:"monthly",label:"MONTHLY",days:30,bar:80,weights:{safety:.16,photos:.14,clean:.16,deficiency:.16,notes:.1,pace:.08,presence:.1,ownership:.1},
+      focus:"Consistency. Callbacks. Revenue protection. Brand. Can they teach the next new tech?",
+      checks:[
+        "No repeating miss from prior review",
+        "Deficiencies turned into documented repair opportunities",
+        "Photo quality stable across jobs, not one pretty job",
+        "Customer disruption handled like a pro",
+        "Safety shortcuts have not crept back in",
+        "Ready to run with less babysitting — or explicitly not"
+      ]}
+};
+const GATE_ORDER=["w1","w2","w4","monthly"];
+
+const SEED=[
+  {id:"t1",name:"Marcus Velez",callsign:"VELEZ",region:"Austin North",mentor:"J. Ruiz",hire:"2026-08-17",status:"active",
+   reviews:{w1:{date:"2026-08-24",reviewer:"A. Albert",scores:{safety:8,photos:6,clean:6,deficiency:4,notes:5,pace:6,presence:7,ownership:8},
+     flags:["photos-thin"],evidence:"Week 1 ride-along. Containment set with one reminder. Before photos existed. Fan not accessed. Attitude good.",
+     strengths:"Listens. Hands are careful on chemical.",gaps:"Photo set incomplete — no filter close-ups.",coaching:"Every hood: filters + plenum + access before you leave the room.",
+     verdict:"COACH",risk:"MODERATE"}}},
+  {id:"t2",name:"Jasmine Cole",callsign:"COLE",region:"San Marcos",mentor:"A. Albert",hire:"2026-07-28",status:"active",
+   reviews:{
+     w1:{date:"2026-08-04",reviewer:"A. Albert",scores:{safety:8,photos:7,clean:7,deficiency:5,notes:6,pace:7,presence:8,ownership:9},flags:[],evidence:"Clean first week. Asked good questions.",strengths:"Ownership.",gaps:"Deficiency language still thin.",coaching:"Name the hinge. Name the panel.",verdict:"ADVANCE",risk:"LOW"},
+     w2:{date:"2026-08-11",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:8,deficiency:6,notes:7,pace:7,presence:8,ownership:9},flags:[],evidence:"Station owned. Notes improved.",strengths:"Pace + finish.",gaps:"Still misses writing broken hardware.",coaching:"If it is broken it is a photo + a line in the notes.",verdict:"ADVANCE",risk:"LOW"},
+     w4:{date:"2026-08-25",reviewer:"A. Albert",scores:{safety:9,photos:8,clean:8,deficiency:7,notes:8,pace:8,presence:8,ownership:9},flags:[],evidence:"Standard hoods look independent. Fan photos present on last three jobs.",strengths:"Consistency arriving.",gaps:"Upsell language still shy.",coaching:"Document the repair. Do not sell. Document.",verdict:"ADVANCE",risk:"LOW"}
+   }},
+  {id:"t3",name:"Diego Hart",callsign:"HART",region:"Kyle / Buda",mentor:"J. Ruiz",hire:"2026-08-20",status:"watch",
+   reviews:{w1:{date:"2026-08-27",reviewer:"J. Ruiz",scores:{safety:4,photos:5,clean:5,deficiency:3,notes:4,pace:8,presence:5,ownership:4},
+     flags:["safety-high","rushed","attitude"],evidence:"Ladder feet unlevel on first stop. Argued containment 'takes too long'. Photos clustered at end of job.",
+     strengths:"Moves fast — which is the problem.",gaps:"Safety is not optional. Coachability cracked under correction.",
+     coaching:"Stop. Reset ladder standard. No second chance on fall risk this week.",verdict:"ESCALATE",risk:"HIGH"}}},
+  {id:"t4",name:"Riley Nguyen",callsign:"NGUYEN",region:"Austin South",mentor:"A. Albert",hire:"2026-06-02",status:"active",
+   reviews:{
+     w1:{date:"2026-06-09",reviewer:"A. Albert",scores:{safety:7,photos:7,clean:6,deficiency:5,notes:6,pace:6,presence:7,ownership:8},flags:[],evidence:"Solid start.",strengths:"Calm.",gaps:"Notes short.",coaching:"Write what you saw.",verdict:"ADVANCE",risk:"LOW"},
+     w2:{date:"2026-06-16",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:7,deficiency:6,notes:7,pace:7,presence:7,ownership:8},flags:[],evidence:"Improving.",strengths:"Photos.",gaps:"Deficiency still reactive.",coaching:"Hunt damage.",verdict:"ADVANCE",risk:"LOW"},
+     w4:{date:"2026-06-30",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:8,deficiency:7,notes:8,pace:8,presence:8,ownership:8},flags:[],evidence:"Independent on standards.",strengths:"Complete sets.",gaps:"Teach-back not tested.",coaching:"Have them narrate a job to a W1 tech.",verdict:"ADVANCE",risk:"LOW"},
+     monthly:{date:"2026-07-31",reviewer:"A. Albert",scores:{safety:9,photos:9,clean:8,deficiency:8,notes:8,pace:8,presence:8,ownership:8},flags:[],evidence:"Month 1 clean. Zero callbacks attributed.",strengths:"Brand standard holding.",gaps:"None material.",coaching:"Keep the standard. Start spotting leads.",verdict:"ADVANCE",risk:"LOW"}
+   }}
+];
+
+let S=load();
+let view="command";
+let sel=S.techs[0]?.id||null;
+let gate="w1";
+let draft=null;
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const p=JSON.parse(raw); if(p?.techs) return p;}
+  }catch(e){}
+  return {version:1,techs:structuredClone(SEED),audit:[{t:Date.now(),a:"SEED_LOADED"}]};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function uid(){return "t"+Math.random().toString(36).slice(2,8)}
+function today(){return new Date().toISOString().slice(0,10)}
+function daysSince(d){return Math.floor((Date.now()-new Date(d+"T12:00:00"))/86400000)}
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";setTimeout(()=>el.style.display="none",2200)}
+function techBy(){return S.techs.find(t=>t.id===sel)}
+function scoreOf(r){
+  if(!r?.scores) return 0;
+  const w=GATES[r.gate||gate]?.weights||GATES.w1.weights;
+  let s=0;
+  DIMS.forEach(([k])=>s+=(r.scores[k]||0)/10*(w[k]||.125));
+  return Math.round(s*100);
+}
+function weighted(scores,g){
+  const w=GATES[g].weights; let s=0;
+  DIMS.forEach(([k])=>s+=(scores[k]||0)/10*(w[k]||.125));
+  return Math.round(s*100);
+}
+function nextGate(t){
+  if(!t.reviews.w1) return "w1";
+  if(!t.reviews.w2) return "w2";
+  if(!t.reviews.w4) return "w4";
+  return "monthly";
+}
+function gateState(t,g){
+  if(t.reviews[g]) return "done";
+  const ds=daysSince(t.hire);
+  const due=GATES[g].days;
+  if(g==="monthly"){
+    if(ds>=28 && !t.reviews.w4) return "locked";
+    if(ds>=38) return "over";
+    if(ds>=28) return "due";
+    return "wait";
+  }
+  const order={w1:0,w2:1,w4:2};
+  for(const prev of GATE_ORDER){
+    if(prev===g) break;
+    if(prev!=="monthly" && !t.reviews[prev] && order[prev]<order[g]) return "locked";
+  }
+  if(ds>due+4) return "over";
+  if(ds>=due-1) return "due";
+  return "wait";
+}
+function dueList(){
+  const out=[];
+  S.techs.forEach(t=>{
+    const g=nextGate(t);
+    const st=gateState(t,g);
+    if(st==="due"||st==="over") out.push({t,g,st});
+  });
+  return out.sort((a,b)=> (a.st==="over"?-1:1));
+}
+function riskFrom(score,flags){
+  if((flags||[]).some(f=>f.includes("safety")||f==="attitude")) return score<55?"CRITICAL":"HIGH";
+  if(score>=85) return "LOW";
+  if(score>=72) return "MODERATE";
+  if(score>=58) return "HIGH";
+  return "CRITICAL";
+}
+function verdictFrom(score,g,flags){
+  if((flags||[]).includes("safety-critical")||(flags||[]).includes("safety-high")) return "ESCALATE";
+  const bar=GATES[g].bar;
+  if(score>=bar+8) return "ADVANCE";
+  if(score>=bar) return "COACH";
+  if(score>=bar-12) return "EXTEND";
+  return "ESCALATE";
+}
+function trajectory(t){
+  const pts=GATE_ORDER.map(g=>{
+    const r=t.reviews[g];
+    return r?{g,score:weighted(r.scores,g),risk:r.risk,date:r.date}:null;
+  }).filter(Boolean);
+  const last=pts[pts.length-1];
+  const prev=pts[pts.length-2];
+  const delta= last && prev ? last.score-prev.score : 0;
+  const repeats=repeatMiss(t);
+  const callback = Math.max(4, Math.min(78, 62 - (last?last.score:50)*0.55 + (repeats.length*8) + (delta<0?10:0)));
+  const safetyP = Math.max(3, Math.min(70, 40 - ((last?.score)||50)*0.3 + (t.reviews[nextGate(t)]?0:6)));
+  const solo = Math.max(5, Math.min(96, ((last?.score)||40) + delta*0.4 - repeats.length*7));
+  return {pts,delta,repeats,callback:Math.round(callback),safetyP:Math.round(safetyP),solo:Math.round(solo)};
+}
+function repeatMiss(t){
+  const keys=["photos","deficiency","safety","notes","clean"];
+  const revs=GATE_ORDER.map(g=>t.reviews[g]).filter(Boolean);
+  const hits=[];
+  keys.forEach(k=>{
+    const low=revs.filter(r=>(r.scores[k]||10)<=5).length;
+    if(low>=2) hits.push(k);
+  });
+  return hits;
+}
+function flagsFrom(scores,notes){
+  const f=[];
+  if(scores.safety<=4) f.push("safety-high");
+  if(scores.safety<=2) f.push("safety-critical");
+  if(scores.photos<=4) f.push("photos-thin");
+  if(scores.pace>=8 && scores.clean<=5) f.push("rushed");
+  if(scores.ownership<=4) f.push("attitude");
+  if(scores.deficiency<=4) f.push("missed-deficiencies");
+  const t=(notes||"").toLowerCase();
+  if(t.includes("ladder")&&(t.includes("unlevel")||t.includes("no tie"))) f.push("safety-high");
+  return f;
+}
+function coachAuto(scores,g){
+  const worst=DIMS.map(([k,l])=>({k,l,v:scores[k]})).sort((a,b)=>a.v-b.v)[0];
+  const map={
+    safety:"Stop the job for a 4-minute ladder / containment reset. No production until the standard is visible.",
+    photos:"Before you roll up: filters, plenum, access, fan, after wide. If it is not in the camera it did not happen.",
+    clean:"White-glove the customer-visible metal. Grease left where a manager can see it is a callback.",
+    deficiency:"Broken hinge, missing panel, vibration — photo + one written line. You are not selling. You are protecting the account.",
+    notes:"Write what you cleaned and what you found. Copy-paste notes get techs in trouble.",
+    pace:"Slow is smooth. Smooth is actually fast when QA does not send you back.",
+    presence:"You are in someone else's kitchen. Noise, water, attitude — they remember all three.",
+    ownership:"Correction is not an insult. Repeat the standard back. Then run it."
+  };
+  return `Primary drill (${GATES[g].label} / ${worst.l}): ${map[worst.k]}`;
+}
+
+/* ---------- views ---------- */
+function nav(){
+  const tabs=[["command","COMMAND"],["roster","ROSTER"],["review","REVIEW"],["traj","TRAJECTORY"],["packet","PACKET"],["vault","VAULT"]];
+  document.getElementById("nav").innerHTML=tabs.map(([id,l])=>`<button class="${view===id?"on":""}" data-v="${id}">${l}</button>`).join("")
+    + `<button class="btn g" id="installHint">ADD TO HOME</button>`;
+  document.getElementById("nav").onclick=e=>{
+    const v=e.target.dataset.v; if(v){view=v; render()}
+    if(e.target.id==="installHint") toast("iPhone: Share → Add to Home Screen. Android: Install App.");
+  };
+}
+function render(){
+  document.getElementById("clock").textContent=new Date().toLocaleString();
+  nav();
+  const el=document.getElementById("view");
+  if(view==="command") el.innerHTML=viewCommand();
+  if(view==="roster") el.innerHTML=viewRoster();
+  if(view==="review") el.innerHTML=viewReview();
+  if(view==="traj") el.innerHTML=viewTraj();
+  if(view==="packet") el.innerHTML=viewPacket();
+  if(view==="vault") el.innerHTML=viewVault();
+  bind();
+  drawCharts();
+}
+function viewCommand(){
+  const due=dueList();
+  const watch=S.techs.filter(t=>t.status==="watch"||Object.values(t.reviews).some(r=>r&&r.verdict==="ESCALATE")).length;
+  const ready=S.techs.filter(t=>trajectory(t).solo>=80).length;
+  return `
+  <div class="grid g4">
+    <div class="card"><h3>TECHS ON DECK</h3><div class="kpi">${S.techs.length}</div><div class="muted">Active probation + monthly cadence</div></div>
+    <div class="card"><h3>REVIEWS DUE</h3><div class="kpi y">${due.length}</div><div class="muted">W1 / W2 / W4 / monthly windows</div></div>
+    <div class="card"><h3>WATCH / ESCALATE</h3><div class="kpi p">${watch}</div><div class="muted">Safety or attitude already bit us</div></div>
+    <div class="card"><h3>SOLO-READY SIGNAL</h3><div class="kpi">${ready}</div><div class="muted">Trajectory ≥ 80 solo index</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>HOT QUEUE</h3>
+      <div class="list">${due.length?due.map(({t,g,st})=>`
+        <div class="tech" data-open="${t.id}" data-gate="${g}">
+          <div><b>${t.name}</b><span class="muted">${t.callsign} · ${t.region} · hire ${t.hire} · day ${daysSince(t.hire)}</span></div>
+          <span class="chip ${st==="over"?"p":"y"}">${GATES[g].label} ${st.toUpperCase()}</span>
+        </div>`).join(""):`<div class="muted">Queue clear. That never lasts. Add a tech or wait for the next window.</div>`}
+      </div>
+    </div>
+    <div class="card">
+      <h3>WHY THIS EXISTS</h3>
+      <p class="muted">Academy trains. QA grades jobs. Team Lead OS promotes. This OS owns the ugly middle — the first 30 days when callbacks, falls, and "I thought they knew" get born.</p>
+      <p class="muted" style="margin-top:8px">Week 1 is safety + photos + attitude. Week 2 is station ownership. Week 4 is deficiency honesty. Monthly is whether the standard stuck.</p>
+      <p class="muted" style="margin-top:8px">The trajectory engine is the thing nobody else built: repeat-miss detection + callback probability from score deltas, not vibes.</p>
+    </div>
+  </div>`;
+}
+function viewRoster(){
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <h3>ADD TECHNICIAN</h3>
+      <label>NAME</label><input id="nName" placeholder="First Last"/>
+      <label>CALLSIGN</label><input id="nCall" placeholder="VELEZ"/>
+      <label>REGION</label><input id="nReg" placeholder="Kyle / Buda"/>
+      <label>MENTOR</label><input id="nMen" placeholder="A. Albert"/>
+      <label>HIRE DATE</label><input id="nHire" type="date" value="${today()}"/>
+      <div class="row" style="margin-top:10px"><button class="btn g" id="addTech">LOCK THEM IN</button></div>
+    </div>
+    <div class="card">
+      <h3>ROSTER</h3>
+      <div class="list">${S.techs.map(t=>{
+        const tr=trajectory(t); const ng=nextGate(t); const st=gateState(t,ng);
+        return `<div class="tech ${sel===t.id?"sel":""}" data-sel="${t.id}">
+          <div><b>${t.name}</b><span class="muted">${t.callsign} · Day ${daysSince(t.hire)} · Mentor ${t.mentor}</span>
+          <div class="bar"><i style="width:${tr.pts.length?tr.pts.at(-1).score:8}%"></i></div></div>
+          <div><span class="chip ${t.status==="watch"?"p":"c"}">${t.status}</span>
+          <div class="muted" style="margin-top:6px">${GATES[ng].label} · ${st}</div></div>
+        </div>`}).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+function emptyReview(){
+  const s={}; DIMS.forEach(([k])=>s[k]=6);
+  return {date:today(),reviewer:"A. Albert",scores:s,flags:[],evidence:"",strengths:"",gaps:"",coaching:"",verdict:"COACH",risk:"MODERATE"};
+}
+function viewReview(){
+  const t=techBy(); if(!t) return `<div class="card">Pick a tech from Roster.</div>`;
+  const existing=t.reviews[gate];
+  draft = draft && draft._for===t.id+gate ? draft : Object.assign({_for:t.id+gate}, existing?structuredClone(existing):emptyReview());
+  const sc=weighted(draft.scores,gate);
+  const fl=flagsFrom(draft.scores,draft.evidence);
+  const vd=verdictFrom(sc,gate,fl);
+  const rk=riskFrom(sc,fl);
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <h3>${t.name} · ${GATES[gate].label}</h3>
+      <div class="muted">${GATES[gate].focus}</div>
+      <div class="gates">${GATE_ORDER.map(g=>`<div class="gate ${g===gate?"on":""} ${t.reviews[g]?"done":gateState(t,g)}" data-gate="${g}">${GATES[g].label}</div>`).join("")}</div>
+      <label>REVIEW DATE</label><input id="rDate" type="date" value="${draft.date}"/>
+      <label>REVIEWER</label><input id="rWho" value="${draft.reviewer}"/>
+      <div class="scoregrid" style="margin-top:10px">${DIMS.map(([k,l])=>`
+        <div>${l} <b style="color:var(--g)">${draft.scores[k]}</b></div>
+        <input type="range" min="0" max="10" value="${draft.scores[k]}" data-dim="${k}"/>`).join("")}</div>
+    </div>
+    <div class="card">
+      <h3>FIELD EVIDENCE</h3>
+      <label>WHAT DID YOU SEE</label><textarea id="rEv">${draft.evidence||""}</textarea>
+      <label>STRENGTHS</label><textarea id="rSt">${draft.strengths||""}</textarea>
+      <label>GAPS</label><textarea id="rGp">${draft.gaps||""}</textarea>
+      <label>COACHING (auto-fills, you can override)</label><textarea id="rCh">${draft.coaching||coachAuto(draft.scores,gate)}</textarea>
+      <div class="verdict ${vd}">
+        LIVE SCORE <b>${sc}</b> / bar ${GATES[gate].bar}<br/>
+        VERDICT <b>${vd}</b> · RISK <b>${rk}</b><br/>
+        FLAGS: ${(fl.join(", ")||"none")}
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn g" id="saveRev">LOCK REVIEW</button>
+        <button class="btn y" id="autoCoach">REGEN COACHING</button>
+      </div>
+      <div class="muted" style="margin-top:8px">Checks for this gate:</div>
+      <ul class="muted">${GATES[gate].checks.map(c=>`<li>${c}</li>`).join("")}</ul>
+    </div>
+  </div>`;
+}
+function viewTraj(){
+  const t=techBy(); if(!t) return `<div class="card">Pick a tech.</div>`;
+  const tr=trajectory(t);
+  return `
+  <div class="grid g2">
+    <div class="card">
+      <h3>SKILL RADAR · ${t.callsign}</h3>
+      <canvas class="radar" id="radar" width="520" height="360"></canvas>
+      <div class="muted">Eight dimensions. Outer ring = 10. Pink = latest review. Cyan = previous.</div>
+    </div>
+    <div class="card">
+      <h3>TRAJECTORY SPARK</h3>
+      <canvas class="spark" id="spark" width="520" height="180"></canvas>
+      <div class="grid g3" style="margin-top:10px">
+        <div><div class="muted">DELTA</div><div class="kpi ${tr.delta<0?"p":""}">${tr.delta>0?"+":""}${tr.delta}</div></div>
+        <div><div class="muted">30D CALLBACK %</div><div class="kpi y">${tr.callback}</div></div>
+        <div><div class="muted">SOLO INDEX</div><div class="kpi">${tr.solo}</div></div>
+      </div>
+      <p class="muted" style="margin-top:8px">Repeat misses: ${tr.repeats.length?tr.repeats.join(", "):"none detected"}. Safety pressure index ${tr.safetyP}.</p>
+      <p class="muted">This is not magic. It is weighted scores + repeated low dimensions + negative deltas. Same math a QA manager runs in their head — except now it is written down.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>REVIEW HISTORY</h3>
+    <table class="table"><thead><tr><th>GATE</th><th>DATE</th><th>SCORE</th><th>VERDICT</th><th>RISK</th></tr></thead>
+    <tbody>${GATE_ORDER.map(g=>{const r=t.reviews[g]; if(!r) return `<tr><td>${GATES[g].label}</td><td colspan="4" class="muted">open</td></tr>`;
+      return `<tr><td>${GATES[g].label}</td><td>${r.date}</td><td>${weighted(r.scores,g)}</td><td>${r.verdict}</td><td>${r.risk}</td></tr>`}).join("")}</tbody></table>
+  </div>`;
+}
+function packetText(t){
+  const tr=trajectory(t);
+  const lines=["HOOD BOSS FOLLOW-UP PACKET","NEXUS // ANTMANTHEPRO","================================",
+    `TECH: ${t.name}  [${t.callsign}]`,`REGION: ${t.region}   MENTOR: ${t.mentor}`,`HIRE: ${t.hire}   DAY: ${daysSince(t.hire)}   STATUS: ${t.status}`,
+    `SOLO INDEX: ${tr.solo}   CALLBACK 30D: ${tr.callback}%   DELTA: ${tr.delta}`,"",
+  ];
+  GATE_ORDER.forEach(g=>{
+    const r=t.reviews[g];
+    lines.push(`--- ${GATES[g].label} ---`);
+    if(!r){lines.push("NOT COMPLETED","");return;}
+    lines.push(`Date ${r.date}  Reviewer ${r.reviewer}  Score ${weighted(r.scores,g)}  ${r.verdict} / ${r.risk}`);
+    DIMS.forEach(([k,l])=>lines.push(`  ${l}: ${r.scores[k]}/10`));
+    lines.push(`Evidence: ${r.evidence||"—"}`);
+    lines.push(`Strengths: ${r.strengths||"—"}`);
+    lines.push(`Gaps: ${r.gaps||"—"}`);
+    lines.push(`Coaching: ${r.coaching||"—"}`);
+    lines.push(`Flags: ${(r.flags||[]).join(", ")||"none"}`,"");
+  });
+  lines.push("MANAGEMENT NOTE","This packet is an evidence aid. Employment decisions stay with leadership.");
+  lines.push("Generated "+new Date().toISOString());
+  return lines.join("\n");
+}
+function viewPacket(){
+  const t=techBy(); if(!t) return `<div class="card">Pick a tech.</div>`;
+  return `<div class="card"><h3>PRINTABLE PACKET · ${t.name}</h3>
+    <div class="row"><button class="btn g" id="printPkt">PRINT / PDF</button><button class="btn c" id="dlPkt">DOWNLOAD .TXT</button></div>
+    <pre class="pkt" id="pkt">${packetText(t)}</pre></div>`;
+}
+function viewVault(){
+  return `<div class="grid g2">
+    <div class="card"><h3>VAULT</h3>
+      <p class="muted">Everything lives on this device. Export before you wipe a phone. Restore to clone a truck tablet.</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn g" id="exp">EXPORT JSON</button>
+        <button class="btn y" id="imp">IMPORT JSON</button>
+        <button class="btn p" id="rst">RESET TO SEED</button>
+      </div>
+      <input type="file" id="file" accept="application/json" class="hidden"/>
+    </div>
+    <div class="card"><h3>AUDIT</h3>
+      <div class="muted">${(S.audit||[]).slice(-12).reverse().map(a=>`${new Date(a.t).toLocaleString()} · ${a.a}`).join("<br/>")||"empty"}</div>
+    </div>
+  </div>`;
+}
+
+function bind(){
+  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>{sel=el.dataset.open;gate=el.dataset.gate||nextGate(techBy());view="review";draft=null;render()});
+  document.querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>{sel=el.dataset.sel;draft=null;render()});
+  document.querySelectorAll("[data-gate]").forEach(el=>el.onclick=()=>{if(!el.closest(".tech")){gate=el.dataset.gate;draft=null;render()}});
+  const add=document.getElementById("addTech");
+  if(add) add.onclick=()=>{
+    const name=document.getElementById("nName").value.trim();
+    if(!name) return toast("Name required");
+    const t={id:uid(),name,callsign:(document.getElementById("nCall").value||name.split(" ").pop()).toUpperCase(),
+      region:document.getElementById("nReg").value||"—",mentor:document.getElementById("nMen").value||"A. Albert",
+      hire:document.getElementById("nHire").value||today(),status:"active",reviews:{}};
+    S.techs.push(t); S.audit.push({t:Date.now(),a:"ADD "+t.name}); sel=t.id; save(); toast("Locked in"); render();
+  };
+  document.querySelectorAll("[data-dim]").forEach(el=>el.oninput=()=>{
+    draft.scores[el.dataset.dim]=+el.value;
+    draft.evidence=document.getElementById("rEv")?.value||draft.evidence;
+    draft.strengths=document.getElementById("rSt")?.value||draft.strengths;
+    draft.gaps=document.getElementById("rGp")?.value||draft.gaps;
+    draft.coaching=document.getElementById("rCh")?.value||draft.coaching;
+    render();
+  });
+  const saveRev=document.getElementById("saveRev");
+  if(saveRev) saveRev.onclick=()=>{
+    const t=techBy();
+    const scores={...draft.scores};
+    const evidence=document.getElementById("rEv").value;
+    const rec={
+      date:document.getElementById("rDate").value, reviewer:document.getElementById("rWho").value,
+      scores, evidence, strengths:document.getElementById("rSt").value, gaps:document.getElementById("rGp").value,
+      coaching:document.getElementById("rCh").value || coachAuto(scores,gate),
+      flags:flagsFrom(scores,evidence), gate
+    };
+    rec.verdict=verdictFrom(weighted(scores,gate),gate,rec.flags);
+    rec.risk=riskFrom(weighted(scores,gate),rec.flags);
+    t.reviews[gate]=rec;
+    if(rec.verdict==="ESCALATE") t.status="watch";
+    S.audit.push({t:Date.now(),a:`REVIEW ${t.callsign} ${gate} ${rec.verdict} ${weighted(scores,gate)}`});
+    save(); toast("Review locked"); draft=null; view="traj"; render();
+  };
+  const ac=document.getElementById("autoCoach");
+  if(ac) ac.onclick=()=>{draft.coaching=coachAuto(draft.scores,gate); document.getElementById("rCh").value=draft.coaching; toast("Coaching rebuilt")};
+  const print=document.getElementById("printPkt"); if(print) print.onclick=()=>window.print();
+  const dl=document.getElementById("dlPkt");
+  if(dl) dl.onclick=()=>{
+    const t=techBy(); const blob=new Blob([packetText(t)],{type:"text/plain"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`HB-FOLLOWUP-${t.callsign}.txt`; a.click();
+  };
+  const exp=document.getElementById("exp");
+  if(exp) exp.onclick=()=>{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+    a.download="hb-followup-vault.json"; a.click();
+  };
+  const imp=document.getElementById("imp");
+  if(imp) imp.onclick=()=>document.getElementById("file").click();
+  const file=document.getElementById("file");
+  if(file) file.onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{try{const p=JSON.parse(rd.result); if(!p.techs) throw 0; S=p; save(); toast("Vault restored"); render()}catch{toast("Bad JSON")}};
+    rd.readAsText(f);
+  };
+  const rst=document.getElementById("rst");
+  if(rst) rst.onclick=()=>{if(confirm("Wipe local vault back to seed roster?")){S={version:1,techs:structuredClone(SEED),audit:[{t:Date.now(),a:"RESET"}]};save();render();toast("Seed restored")}};
+}
+
+function drawCharts(){
+  const t=techBy(); if(!t) return;
+  const radar=document.getElementById("radar");
+  const spark=document.getElementById("spark");
+  if(radar){
+    const ctx=radar.getContext("2d");
+    const w=radar.width,h=radar.height,cx=w/2,cy=h/2+10,R=Math.min(w,h)*0.36;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle="#1b2"; ctx.lineWidth=1;
+    for(let r=1;r<=4;r++){ctx.beginPath();for(let i=0;i<=8;i++){const a=-Math.PI/2+i*Math.PI/4;const x=cx+Math.cos(a)*R*r/4,y=cy+Math.sin(a)*R*r/4; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke()}
+    DIMS.forEach(([,l],i)=>{
+      const a=-Math.PI/2+i*Math.PI/4; ctx.fillStyle="#60efff"; ctx.font="11px sans-serif";
+      ctx.fillText(l.split(" ")[0], cx+Math.cos(a)*(R+18)-18, cy+Math.sin(a)*(R+18));
+    });
+    const last=t.reviews[gate]||t.reviews[nextGate(t)]||Object.values(t.reviews).filter(Boolean).at(-1);
+    const prev=(()=>{const keys=GATE_ORDER.filter(g=>t.reviews[g]); return keys.length>1?t.reviews[keys[keys.length-2]]:null})();
+    function poly(rev,color){
+      if(!rev) return;
+      ctx.beginPath();
+      DIMS.forEach(([k],i)=>{const a=-Math.PI/2+i*Math.PI/4; const rr=R*(rev.scores[k]/10); const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr; i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+      ctx.closePath(); ctx.fillStyle=color+"33"; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+    }
+    poly(prev,"#60efff"); poly(last,"#ff0080");
+  }
+  if(spark){
+    const ctx=spark.getContext("2d"); const w=spark.width,h=spark.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle="#1a1a24"; ctx.beginPath(); ctx.moveTo(30,h-24); ctx.lineTo(w-10,h-24); ctx.stroke();
+    const pts=GATE_ORDER.map((g,i)=>({x:40+i*((w-70)/3), y:h-24-((t.reviews[g]?weighted(t.reviews[g].scores,g):null)||0)/100*(h-50), g, has:!!t.reviews[g]}));
+    ctx.strokeStyle="#00ff87"; ctx.lineWidth=2; ctx.beginPath();
+    let started=false;
+    pts.forEach(p=>{if(!p.has) return; if(!started){ctx.moveTo(p.x,p.y);started=true}else ctx.lineTo(p.x,p.y)});
+    ctx.stroke();
+    pts.forEach(p=>{
+      ctx.fillStyle=p.has?"#00ff87":"#333"; ctx.beginPath(); ctx.arc(p.x,p.y,5,0,6.28); ctx.fill();
+      ctx.fillStyle="#60efff"; ctx.font="11px sans-serif"; ctx.fillText(GATES[p.g].label,p.x-16,h-8);
+    });
+  }
+}
+
+/* background */
+(function bg(){
+  const c=document.getElementById("bg"),x=c.getContext("2d");
+  const P=[];
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  addEventListener("resize",resize); resize();
+  for(let i=0;i<70;i++) P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.2+Math.random()*.8,s:1+Math.random()*2,col:["#00ff87","#60efff","#ff0080","#ffcc00"][i%4]});
+  function tick(){
+    x.fillStyle="#05050a"; x.fillRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y-=p.v; if(p.y<0){p.y=c.height;p.x=Math.random()*c.width} x.fillStyle=p.col; x.globalAlpha=.35; x.fillRect(p.x,p.y,p.s,p.s)});
+    x.globalAlpha=1; requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+setInterval(()=>{document.getElementById("clock").textContent=new Date().toLocaleString()},10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Hood Boss Follow-Up OS",
+  "short_name": "HB Follow-Up",
+  "description": "Week 1 / 2 / 4 / monthly field reviews for new Hood Boss technicians. Trajectory intelligence by AntManThePro.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05050a",
+  "theme_color": "#00ff87",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
