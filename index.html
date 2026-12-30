@@ -8,8 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="HB Follow-Up"/>
 <title>HOOD BOSS // FOLLOW-UP OS</title>
 <link rel="manifest" href="manifest.webmanifest"/>
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml"/>
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="icon" href="icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <style>
 :root{
   --g:#00ff87;--c:#60efff;--p:#ff0080;--y:#ffcc00;--bg:#05050a;--card:#0c0c14;--line:#1b1b2a;
@@ -102,18 +103,19 @@ pre.pkt{white-space:pre-wrap;font-size:12px;line-height:1.45;color:#d7ffe8;backg
 <div class="app">
   <header class="top">
     <div class="brand">
-      <img class="logo" src="icons/icon.svg" alt="HB"/>
+      <img class="logo" src="icon.svg" alt="HB"/>
       <div>
         <h1>HOOD BOSS // FOLLOW-UP OS</h1>
         <small>W1 · W2 · W4 · MONTHLY · TRAJECTORY ENGINE</small>
       </div>
     </div>
-    <div class="live"><span class="dot"></span><span id="clock">LIVE</span><span>NEXUS // ANTMANTHEPRO</span></div>
+    <div class="live"><span class="dot"></span><span id="clock">LIVE</span><span>NEX•US // ANTMANTHEPRO</span></div>
   </header>
 
   <nav class="nav" id="nav"></nav>
   <div id="view"></div>
   <div class="footer">HOOD BOSS DOES NOT GUESS. HOOD BOSS MEASURES. · LOCAL VAULT · OFFLINE READY</div>
+  <div class="footer" style="font-size:9px;opacity:.55;margin-top:4px">psst — week 5 is just week 4 with better snacks. no tech was graded in the making of this footer. NEX•US</div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -173,31 +175,6 @@ const GATES={
 };
 const GATE_ORDER=["w1","w2","w4","monthly"];
 
-const SEED=[
-  {id:"t1",name:"Marcus Velez",callsign:"VELEZ",region:"Austin North",mentor:"J. Ruiz",hire:"2026-08-17",status:"active",
-   reviews:{w1:{date:"2026-08-24",reviewer:"A. Albert",scores:{safety:8,photos:6,clean:6,deficiency:4,notes:5,pace:6,presence:7,ownership:8},
-     flags:["photos-thin"],evidence:"Week 1 ride-along. Containment set with one reminder. Before photos existed. Fan not accessed. Attitude good.",
-     strengths:"Listens. Hands are careful on chemical.",gaps:"Photo set incomplete — no filter close-ups.",coaching:"Every hood: filters + plenum + access before you leave the room.",
-     verdict:"COACH",risk:"MODERATE"}}},
-  {id:"t2",name:"Jasmine Cole",callsign:"COLE",region:"San Marcos",mentor:"A. Albert",hire:"2026-07-28",status:"active",
-   reviews:{
-     w1:{date:"2026-08-04",reviewer:"A. Albert",scores:{safety:8,photos:7,clean:7,deficiency:5,notes:6,pace:7,presence:8,ownership:9},flags:[],evidence:"Clean first week. Asked good questions.",strengths:"Ownership.",gaps:"Deficiency language still thin.",coaching:"Name the hinge. Name the panel.",verdict:"ADVANCE",risk:"LOW"},
-     w2:{date:"2026-08-11",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:8,deficiency:6,notes:7,pace:7,presence:8,ownership:9},flags:[],evidence:"Station owned. Notes improved.",strengths:"Pace + finish.",gaps:"Still misses writing broken hardware.",coaching:"If it is broken it is a photo + a line in the notes.",verdict:"ADVANCE",risk:"LOW"},
-     w4:{date:"2026-08-25",reviewer:"A. Albert",scores:{safety:9,photos:8,clean:8,deficiency:7,notes:8,pace:8,presence:8,ownership:9},flags:[],evidence:"Standard hoods look independent. Fan photos present on last three jobs.",strengths:"Consistency arriving.",gaps:"Upsell language still shy.",coaching:"Document the repair. Do not sell. Document.",verdict:"ADVANCE",risk:"LOW"}
-   }},
-  {id:"t3",name:"Diego Hart",callsign:"HART",region:"Kyle / Buda",mentor:"J. Ruiz",hire:"2026-08-20",status:"watch",
-   reviews:{w1:{date:"2026-08-27",reviewer:"J. Ruiz",scores:{safety:4,photos:5,clean:5,deficiency:3,notes:4,pace:8,presence:5,ownership:4},
-     flags:["safety-high","rushed","attitude"],evidence:"Ladder feet unlevel on first stop. Argued containment 'takes too long'. Photos clustered at end of job.",
-     strengths:"Moves fast — which is the problem.",gaps:"Safety is not optional. Coachability cracked under correction.",
-     coaching:"Stop. Reset ladder standard. No second chance on fall risk this week.",verdict:"ESCALATE",risk:"HIGH"}}},
-  {id:"t4",name:"Riley Nguyen",callsign:"NGUYEN",region:"Austin South",mentor:"A. Albert",hire:"2026-06-02",status:"active",
-   reviews:{
-     w1:{date:"2026-06-09",reviewer:"A. Albert",scores:{safety:7,photos:7,clean:6,deficiency:5,notes:6,pace:6,presence:7,ownership:8},flags:[],evidence:"Solid start.",strengths:"Calm.",gaps:"Notes short.",coaching:"Write what you saw.",verdict:"ADVANCE",risk:"LOW"},
-     w2:{date:"2026-06-16",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:7,deficiency:6,notes:7,pace:7,presence:7,ownership:8},flags:[],evidence:"Improving.",strengths:"Photos.",gaps:"Deficiency still reactive.",coaching:"Hunt damage.",verdict:"ADVANCE",risk:"LOW"},
-     w4:{date:"2026-06-30",reviewer:"A. Albert",scores:{safety:8,photos:8,clean:8,deficiency:7,notes:8,pace:8,presence:8,ownership:8},flags:[],evidence:"Independent on standards.",strengths:"Complete sets.",gaps:"Teach-back not tested.",coaching:"Have them narrate a job to a W1 tech.",verdict:"ADVANCE",risk:"LOW"},
-     monthly:{date:"2026-07-31",reviewer:"A. Albert",scores:{safety:9,photos:9,clean:8,deficiency:8,notes:8,pace:8,presence:8,ownership:8},flags:[],evidence:"Month 1 clean. Zero callbacks attributed.",strengths:"Brand standard holding.",gaps:"None material.",coaching:"Keep the standard. Start spotting leads.",verdict:"ADVANCE",risk:"LOW"}
-   }}
-];
 
 let S=load();
 let view="command";
@@ -210,7 +187,7 @@ function load(){
     const raw=localStorage.getItem(KEY);
     if(raw){const p=JSON.parse(raw); if(p?.techs) return p;}
   }catch(e){}
-  return {version:1,techs:structuredClone(SEED),audit:[{t:Date.now(),a:"SEED_LOADED"}]};
+  return {version:1,techs:[],audit:[{t:Date.now(),a:"EMPTY_START"}]};
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(S));}
 function uid(){return "t"+Math.random().toString(36).slice(2,8)}
@@ -388,7 +365,7 @@ function viewRoster(){
     <div class="card">
       <h3>ADD TECHNICIAN</h3>
       <label>NAME</label><input id="nName" placeholder="First Last"/>
-      <label>CALLSIGN</label><input id="nCall" placeholder="VELEZ"/>
+      <label>CALLSIGN</label><input id="nCall" placeholder="LASTNAME"/>
       <label>REGION</label><input id="nReg" placeholder="Kyle / Buda"/>
       <label>MENTOR</label><input id="nMen" placeholder="A. Albert"/>
       <label>HIRE DATE</label><input id="nHire" type="date" value="${today()}"/>
@@ -396,14 +373,14 @@ function viewRoster(){
     </div>
     <div class="card">
       <h3>ROSTER</h3>
-      <div class="list">${S.techs.map(t=>{
+      <div class="list">${S.techs.length?S.techs.map(t=>{
         const tr=trajectory(t); const ng=nextGate(t); const st=gateState(t,ng);
         return `<div class="tech ${sel===t.id?"sel":""}" data-sel="${t.id}">
           <div><b>${t.name}</b><span class="muted">${t.callsign} · Day ${daysSince(t.hire)} · Mentor ${t.mentor}</span>
           <div class="bar"><i style="width:${tr.pts.length?tr.pts.at(-1).score:8}%"></i></div></div>
           <div><span class="chip ${t.status==="watch"?"p":"c"}">${t.status}</span>
           <div class="muted" style="margin-top:6px">${GATES[ng].label} · ${st}</div></div>
-        </div>`}).join("")}
+        </div>`}).join(""):`<div class="muted">No techs yet. Roster starts empty on purpose — add your first real tech on the left and their W1 clock starts ticking.</div>`}
       </div>
     </div>
   </div>`;
@@ -413,7 +390,7 @@ function emptyReview(){
   return {date:today(),reviewer:"A. Albert",scores:s,flags:[],evidence:"",strengths:"",gaps:"",coaching:"",verdict:"COACH",risk:"MODERATE"};
 }
 function viewReview(){
-  const t=techBy(); if(!t) return `<div class="card">Pick a tech from Roster.</div>`;
+  const t=techBy(); if(!t) return `<div class="card"><h3>NO TECH SELECTED</h3><p class="muted">Roster is empty or nobody is picked yet. Add a tech in Roster first — no sample crew here, only your real people.</p></div>`;
   const existing=t.reviews[gate];
   draft = draft && draft._for===t.id+gate ? draft : Object.assign({_for:t.id+gate}, existing?structuredClone(existing):emptyReview());
   const sc=weighted(draft.scores,gate);
@@ -453,7 +430,7 @@ function viewReview(){
   </div>`;
 }
 function viewTraj(){
-  const t=techBy(); if(!t) return `<div class="card">Pick a tech.</div>`;
+  const t=techBy(); if(!t) return `<div class="card"><h3>NO TECH SELECTED</h3><p class="muted">Add a tech in Roster first — this OS starts empty and only tracks your real crew.</p></div>`;
   const tr=trajectory(t);
   return `
   <div class="grid g2">
@@ -504,7 +481,7 @@ function packetText(t){
   return lines.join("\n");
 }
 function viewPacket(){
-  const t=techBy(); if(!t) return `<div class="card">Pick a tech.</div>`;
+  const t=techBy(); if(!t) return `<div class="card"><h3>NO TECH SELECTED</h3><p class="muted">Add a tech in Roster first — this OS starts empty and only tracks your real crew.</p></div>`;
   return `<div class="card"><h3>PRINTABLE PACKET · ${t.name}</h3>
     <div class="row"><button class="btn g" id="printPkt">PRINT / PDF</button><button class="btn c" id="dlPkt">DOWNLOAD .TXT</button></div>
     <pre class="pkt" id="pkt">${packetText(t)}</pre></div>`;
@@ -516,7 +493,7 @@ function viewVault(){
       <div class="row" style="margin-top:10px">
         <button class="btn g" id="exp">EXPORT JSON</button>
         <button class="btn y" id="imp">IMPORT JSON</button>
-        <button class="btn p" id="rst">RESET TO SEED</button>
+        <button class="btn p" id="rst">RESET TO EMPTY</button>
       </div>
       <input type="file" id="file" accept="application/json" class="hidden"/>
     </div>
@@ -588,7 +565,7 @@ function bind(){
     rd.readAsText(f);
   };
   const rst=document.getElementById("rst");
-  if(rst) rst.onclick=()=>{if(confirm("Wipe local vault back to seed roster?")){S={version:1,techs:structuredClone(SEED),audit:[{t:Date.now(),a:"RESET"}]};save();render();toast("Seed restored")}};
+  if(rst) rst.onclick=()=>{if(confirm("Wipe local vault to an EMPTY roster? Export JSON first if you need this data.")){S={version:1,techs:[],audit:[{t:Date.now(),a:"RESET_EMPTY"}]};sel=null;draft=null;save();render();toast("Vault cleared — empty roster")}};
 }
 
 function drawCharts(){
